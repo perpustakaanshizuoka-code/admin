@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Admin - Perpustakaan Shizuoka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-right">
+      <a href="index.html" class="logo-button">
+        <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+      </a>
+      <div class="brand-title">
+        <h1>Perpustakaan Shizuoka (Admin)</h1>
+        <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+      </div>
+    </div>
+
+      <nav class="nav-left">
+     <div class="nav-left-group">
+        <a href="https://perpustakaan.mara.gov.my:8000/" target="_blank" class="btn btn-koha">Sistem Koha Staf</a>
+        <!-- Menggunakan class btn-logout yang baru -->
+        <button id="logout-btn" class="btn-logout hidden"> Log Keluar</button>
+     </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- BORANG PILIHAN PROFIL BARU -->
+    <div id="admin-login-sec" class="card login-box">
+      <h3 class="login-title">Pilih Profil Pengguna</h3>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-profile-select">Pilih Profil:</label>
+          <select id="admin-profile-select" required>
+            <option value="" disabled selected>-- Pilih Profil --</option>
+            <option value="Puan Hidayah">Puan Hidayah</option>
+            <option value="Puan Sharilla">Puan Sharilla</option>
+            <option value="Pengawas Perpustakaan">Pengawas Perpustakaan</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">Masuk</button>
+      </form>
+    </div>
+
+    <div id="admin-dashboard-sec" class="hidden">
+      
+      <div class="card card-header-flex">
+        <div>
+          <h1><p id="welcome-message">Selamat Datang</p></h1>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-tempahan')">1. Tempahan Bilik</button>
+        <button class="tab-btn" onclick="switchTab('tab-buku-pelawat')">2. Pelawat</button>
+        <button class="tab-btn" onclick="switchTab('tab-photostat')">3. Mesin Photostat</button>
+        <button class="tab-btn" onclick="switchTab('tab-tesis')">4. Pinjaman Tesis</button>
+        <button class="tab-btn" onclick="switchTab('tab-permainan')">5. Pinjaman Alat Permainan</button>
+      </div>
+
+      <!-- TAB 1: TEMPAHAN BILIK -->
+      <div id="tab-tempahan" class="tab-content active">
+        <div class="card">
+          <h3>Senarai Keseluruhan Tempahan Bilik</h3>
+          <div class="filter-bar">
+            <label for="admin-search-booking">Cari Tempahan:</label>
+            <input type="text" id="admin-search-booking" placeholder="Cari nama, telefon, bilik, kelas, tujuan, tarikh...">
+          </div>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nama Penuh</th>
+                  <th>No. Telefon</th>
+                  <th>Kelas</th>
+                  <th>Bilik</th>
+                  <th>Tujuan</th>
+                  <th>Tarikh</th>
+                  <th>Masa</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="admin-booking-list"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-wrapper">
+            <span id="booking-page-info" class="page-info-text">Halaman 1 daripada 1 (Jumlah: 0 rekod)</span>
+            <div class="pagination-buttons">
+              <button id="btn-prev-booking" class="btn-page" disabled>&laquo; Sebelumnya</button>
+              <button id="btn-next-booking" class="btn-page" disabled>Seterusnya &raquo;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PELAWAT -->
+      <div id="tab-buku-pelawat" class="tab-content">
+        <div class="admin-grid-layout">
+          <div class="form-card">
+            <h4>Rekod Jumlah Pelawat</h4>
+            <form id="form-pelawat">
+              <div class="form-group">
+                <label>Sesi Pelawat</label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="pelawat-sesi" value="Siang" required checked> ☀️ Siang
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="pelawat-sesi" value="Malam" required> 🌙 Malam
+                  </label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Tarikh</label>
+                <input type="date" id="pelawat-tarikh" required>
+              </div>
+              <div class="form-group">
+                <label>Jumlah Pelawat (Orang)</label>
+                <input type="number" id="pelawat-jumlah" min="1" required placeholder="Cth: 45">
+              </div>
+              <button type="submit">Hantar Jumlah Pelawat</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3>Rekod Pemulangan Buku & Pelawat</h3>
+            <h4>Statistik Pelawat Harian</h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Tarikh</th>
+                    <th>Sesi</th>
+                    <th>Jumlah Pelawat</th>
+                    <th>Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="list-pelawat"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MESIN PHOTOSTAT -->
+      <div id="tab-photostat" class="tab-content">
+        <div class="card">
+          <h3>Senarai Rekod Penggunaan Mesin Photostat</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tarikh</th>
+                  <th>Perkara</th>
+                  <th>Kuantiti (Helai)</th>
+                  <th>Jumlah (RM)</th>
+                  <th>Pustakawan</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="list-photostat"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PEMINJAM TESIS -->
+      <div id="tab-tesis" class="tab-content">
+        <div class="card">
+          <h3>Senarai Rekod Peminjam Tesis</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>No Matrik</th>
+                  <th>No Phone</th>
+                  <th>Jabatan</th>
+                  <th>No Tesis</th>
+                  <th>Tarikh Pinjam</th>
+                  <th>Tarikh Pulang</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="list-tesis"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PINJAMAN ALAT PERMAINAN -->
+      <div id="tab-permainan" class="tab-content">
+        <div class="card">
+          <h3>Senarai Rekod Pinjaman Alat Permainan</h3>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tarikh</th>
+                  <th>Nama</th>
+                  <th>Jabatan</th>
+                  <th>Jenis Permainan</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="list-permainan"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, doc, deleteDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCsUiMDYZrWaB0WU2jAFGA-1BDhrGIN_MU",
+      authDomain: "shizuoka-library.firebaseapp.com",
+      projectId: "shizuoka-library",
+      storageBucket: "shizuoka-library.firebasestorage.app",
+      messagingSenderId: "680884767902",
+      appId: "1:6808847767902:web:131ff063a25885a64ebf8f",
+      measurementId: "G-40MPVEK8W3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // GOOGLE APPS SCRIPT URLS
+    const SCRIPT_URLS = {
+      pelawat: "https://script.google.com/macros/s/AKfycbznHRGOYN2t3en4Zf_oYcAq7E7IT3SD6qKkeR6f76jp0yMOteB4kChjAdB91RqVJmpoOw/exec"
+    };
+
+    async function sendToGoogleSheet(url, payload) {
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error("Gagal hantar ke Google Sheet:", err);
+      }
+    }
+
+    window.switchTab = function(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+      event.target.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    };
+
+    // LOGIK MASUK BERDASARKAN PROFIL
+    document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selectedProfile = document.getElementById('admin-profile-select').value;
+
+      if (selectedProfile) {
+        document.getElementById('welcome-message').textContent = `Selamat Datang, ${selectedProfile}`;
+        document.getElementById('admin-login-sec').classList.add('hidden');
+        document.getElementById('admin-dashboard-sec').classList.remove('hidden');
+        document.getElementById('logout-btn').classList.remove('hidden'); // Paparkan butang Log Keluar di header
+        initAllListeners();
+      } else {
+        alert("Sila pilih satu profil terlebih dahulu.");
+      }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      document.getElementById('admin-login-sec').classList.remove('hidden');
+      document.getElementById('admin-dashboard-sec').classList.add('hidden');
+      document.getElementById('logout-btn').classList.add('hidden'); // Sembunyikan semula butang Log Keluar
+      document.getElementById('admin-profile-select').value = '';
+    });
+
+    function initAllListeners() {
+      listenBookingData();
+      listenPelawatData();
+      listenPhotostatData();
+      listenTesisData();
+      listenPermainanData();
+    }
+
+    /* TAB 1: TEMPAHAN BILIK */
+    let currentReservations = [];
+    let currentPage = 1;
+    const rowsPerPage = 20;
+
+    function listenBookingData() {
+      onSnapshot(collection(db, "shizuoka_bookings"), (snapshot) => {
+        currentReservations = [];
+        snapshot.forEach((doc) => currentReservations.push({ id: doc.id, ...doc.data() }));
+        renderBookingTable();
+      });
+    }
+
+    document.getElementById('admin-search-booking').addEventListener('input', () => { currentPage = 1; renderBookingTable(); });
+    document.getElementById('btn-prev-booking').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderBookingTable(); } });
+    document.getElementById('btn-next-booking').addEventListener('click', () => {
+      const filtered = getFilteredBookings();
+      if (currentPage < Math.ceil(filtered.length / rowsPerPage)) { currentPage++; renderBookingTable(); }
+    });
+
+    function getFilteredBookings() {
+      const term = document.getElementById('admin-search-booking').value.toLowerCase().trim();
+      return currentReservations.filter(i => (i.name||'').toLowerCase().includes(term) || (i.phone||'').toLowerCase().includes(term) || (i.className||'').toLowerCase().includes(term) || (i.room||'').toLowerCase().includes(term) || (i.purpose||'').toLowerCase().includes(term) || (i.date||'').toLowerCase().includes(term));
+    }
+
+    function renderBookingTable() {
+      const body = document.getElementById('admin-booking-list');
+      const filtered = getFilteredBookings();
+      body.innerHTML = '';
+
+      const totalItems = filtered.length;
+      const totalPages = Math.ceil(totalItems / rowsPerPage) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const items = filtered.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
+
+      if (items.length === 0) {
+        body.innerHTML = `<tr><td colspan="9" class="text-center">Tiada rekod tempahan dijumpai.</td></tr>`;
+      } else {
+        items.forEach((item, index) => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${((currentPage - 1) * rowsPerPage) + index + 1}</td>
+            <td><strong>${item.name}</strong></td>
+            <td>${item.phone}</td>
+            <td>${item.className}</td>
+            <td>${item.room}</td>
+            <td>${item.purpose || '-'}</td>
+            <td>${item.date}</td>
+            <td>${item.startTime} - ${item.endTime}</td>
+            <td><button onclick="deleteRecord('shizuoka_bookings', '${item.id}')" class="btn-delete-sm">Padam</button></td>
+          `;
+          body.appendChild(row);
+        });
+      }
+
+      document.getElementById('booking-page-info').textContent = `Halaman ${currentPage} daripada ${totalPages} (Jumlah: ${totalItems} rekod)`;
+      document.getElementById('btn-prev-booking').disabled = (currentPage === 1);
+      document.getElementById('btn-next-booking').disabled = (currentPage === totalPages || totalItems === 0);
+    }
+
+    /* TAB 2: PELAWAT */
+    document.getElementById('form-pelawat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sesi = document.querySelector('input[name="pelawat-sesi"]:checked').value;
+      const tarikh = document.getElementById('pelawat-tarikh').value;
+      const jumlah = parseInt(document.getElementById('pelawat-jumlah').value) || 0;
+
+      const payload = { sesi, tarikh, jumlah, created: new Date() };
+
+      await addDoc(collection(db, "shizuoka_pelawat"), payload);
+      sendToGoogleSheet(SCRIPT_URLS.pelawat, { sesi, tarikh, jumlah });
+
+      alert(`Rekod pelawat sesi ${sesi} berjaya disimpan.`);
+      e.target.reset();
+    });
+
+    function listenPelawatData() {
+      onSnapshot(collection(db, "shizuoka_pelawat"), (snap) => {
+        const body = document.getElementById('list-pelawat');
+        body.innerHTML = '';
+        let idx = 1;
+        snap.forEach(doc => {
+          const d = doc.data();
+          const sesiText = d.sesi || 'Siang';
+          const badgeClass = sesiText === 'Siang' ? 'badge-siang' : 'badge-malam';
+          const icon = sesiText === 'Siang' ? '☀️' : '🌙';
+
+          body.innerHTML += `
+            <tr>
+              <td>${idx++}</td>
+              <td>${d.tarikh}</td>
+              <td><span class="badge ${badgeClass}">${icon} ${sesiText}</span></td>
+              <td>${d.jumlah} Orang</td>
+              <td><button onclick="deleteRecord('shizuoka_pelawat', '${doc.id}')" class="btn-delete-sm">Padam</button></td>
+            </tr>`;
+        });
+      });
+    }
+
+    /* TAB 3: MESIN PHOTOSTAT */
+    function listenPhotostatData() {
+      onSnapshot(collection(db, "shizuoka_photostat"), (snap) => {
+        const body = document.getElementById('list-photostat');
+        body.innerHTML = '';
+        let idx = 1;
+        snap.forEach(doc => {
+          const d = doc.data();
+          body.innerHTML += `<tr><td>${idx++}</td><td>${d.tarikh}</td><td>${d.perkara}</td><td>${d.kuantiti}</td><td>RM ${d.jumlah}</td><td>${d.staf}</td><td><button onclick="deleteRecord('shizuoka_photostat', '${doc.id}')" class="btn-delete-sm">Padam</button></td></tr>`;
+        });
+      });
+    }
+
+    /* TAB 4: PEMINJAM TESIS */
+    function listenTesisData() {
+      onSnapshot(collection(db, "shizuoka_peminjam_tesis"), (snap) => {
+        const body = document.getElementById('list-tesis');
+        body.innerHTML = '';
+        let idx = 1;
+        snap.forEach(doc => {
+          const d = doc.data();
+          body.innerHTML += `<tr><td>${idx++}</td><td>${d.matrik}</td><td>${d.phone}</td><td>${d.jabatan}</td><td>${d.noTesis}</td><td>${d.tarikhPinjam}</td><td>${d.tarikhPulang}</td><td><button onclick="deleteRecord('shizuoka_peminjam_tesis', '${doc.id}')" class="btn-delete-sm">Padam</button></td></tr>`;
+        });
+      });
+    }
+
+    /* TAB 5: PINJAMAN ALAT PERMAINAN */
+    function listenPermainanData() {
+      onSnapshot(collection(db, "shizuoka_pinjam_permainan"), (snap) => {
+        const body = document.getElementById('list-permainan');
+        body.innerHTML = '';
+        let idx = 1;
+        snap.forEach(doc => {
+          const d = doc.data();
+          body.innerHTML += `<tr><td>${idx++}</td><td>${d.tarikh}</td><td>${d.nama}</td><td>${d.jabatan}</td><td>${d.jenis}</td><td><button onclick="deleteRecord('shizuoka_pinjam_permainan', '${doc.id}')" class="btn-delete-sm">Padam</button></td></tr>`;
+        });
+      });
+    }
+
+    window.deleteRecord = async function(collName, docId) {
+      if (confirm("Adakah anda pasti ingin memadam rekod ini?")) {
+        try {
+          await deleteDoc(doc(db, collName, docId));
+          alert("Rekod berjaya dipadam.");
+        } catch (err) {
+          alert("Ralat memadam rekod: " + err.message);
+        }
+      }
+    };
+  </script>
+
+<a href="librarian.html" class="floating-contact-btn" title="Hubungi Pustakawan">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="headset-icon">
+    <path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 1 1 14 0v2h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+  </svg>
+</a>
+
+</body>
+</html>
